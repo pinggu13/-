@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인생네컷 프레임</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA 메타태그 (PWA 변환 단계에서 추가) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#E91E63">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>📷 인생네컷 프레임</h1>
+      <p class="subtitle">카메라로 4장 찍어서 인생네컷 만들기</p>
+    </header>
+
+    <div class="camera-area">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas" style="display:none;"></canvas>
+      <div id="countdown" class="countdown"></div>
+    </div>
+
+    <div class="theme-select">
+      <button class="theme-btn active" onclick="selectTheme('classic')">클래식</button>
+      <button class="theme-btn" onclick="selectTheme('pink')">핑크</button>
+      <button class="theme-btn" onclick="selectTheme('black')">블랙</button>
+      <button class="theme-btn" onclick="selectTheme('pastel')">파스텔</button>
+    </div>
+
+    <button id="startBtn" class="start-btn" onclick="start4Cuts()">📸 4컷 찍기 시작</button>
+
+    <div class="preview-grid">
+      <div class="preview-slot" id="slot-0"><span>1</span></div>
+      <div class="preview-slot" id="slot-1"><span>2</span></div>
+      <div class="preview-slot" id="slot-2"><span>3</span></div>
+      <div class="preview-slot" id="slot-3"><span>4</span></div>
+    </div>
+
+    <div class="result-area" id="resultArea" style="display:none;">
+      <h2>완성!</h2>
+      <canvas id="finalCanvas"></canvas>
+      <div>
+        <button class="download-btn" onclick="downloadResult()">💾 PNG 다운로드</button>
+        <button class="retake-btn" onclick="reset()">🔄 다시 찍기</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- PWA Service Worker 등록 -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('SW registered'))
+        .catch(err => console.log('SW failed:', err));
+    }
+  </script>
+</body>
+</html>
